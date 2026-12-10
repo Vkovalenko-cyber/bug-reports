@@ -6,7 +6,7 @@ Bug reports that I wrote while testing a training online shop, https://demoshopp
 
 ## YouTrack (project SUNRISE)
 
-Each report is a PDF export of the issue with screenshots attached. The PDF files are in Russian, because the application interface is in Russian. English titles are given in the table.
+Each report is a PDF export of the issue with screenshots attached. The PDF files are in Russian, because the application interface is in Russian. English titles are given in the table. English write-ups of the three most important reports (SUN1-11, SUN1-13, SUN1-14): [youtrack/youtrack-bugs.md](youtrack/youtrack-bugs.md).
 
 | ID | Title | Priority | File |
 |---|---|---|---|
