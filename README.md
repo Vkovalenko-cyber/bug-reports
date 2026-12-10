@@ -1,34 +1,36 @@
-# Баг-репорты
+# Bug reports
 
-Баг-репорты, которые я составил во время учебного тестирования интернет-магазина https://demoshopping.ru (учебный стенд). Дефекты заведены в двух трекерах: YouTrack и Jira.
+[Русская версия](README.ru.md)
 
-## YouTrack (проект SUNRISE)
+Bug reports that I wrote while testing a training online shop, https://demoshopping.ru (a demo stand). The defects are logged in two trackers: YouTrack and Jira.
 
-Каждый отчёт — PDF-выгрузка задачи со скриншотами во вложениях.
+## YouTrack (project SUNRISE)
 
-| ID | Название | Приоритет | Файл |
+Each report is a PDF export of the issue with screenshots attached. The PDF files are in Russian, because the application interface is in Russian. English titles are given in the table.
+
+| ID | Title | Priority | File |
 |---|---|---|---|
-| SUN1-9 | Несоответствие валюты при переходе из Корзины на экран Оплаты | Серьёзная | [PDF](youtrack/SUN1-9.pdf) |
-| SUN1-10 | Отсутствие валидации формата Email на экране оформления заказа | Обычная | [PDF](youtrack/SUN1-10.pdf) |
-| SUN1-11 | Ошибка «Недостаточно средств» при оплате через PayPal, если сумма заказа равна балансу счёта | Критическая | [PDF](youtrack/SUN1-11.pdf) |
-| SUN1-12 | Ошибка «Недостаточно средств» при оплате банковской картой, если сумма заказа равна балансу карты | Серьёзная | [PDF](youtrack/SUN1-12.pdf) |
-| SUN1-13 | Ошибка Uncaught TypeError в app.js при оформлении заказа с пустыми полями формы | Критическая | [PDF](youtrack/SUN1-13.pdf) |
-| SUN1-14 | Сетевая ошибка 404 (AxiosError) при изменении количества товара в Корзине на 0 | Критическая | [PDF](youtrack/SUN1-14.pdf) |
+| SUN1-9 | Currency mismatch when moving from the Cart to the Payment screen | Major | [PDF](youtrack/SUN1-9.pdf) |
+| SUN1-10 | No format validation of the Email field on the checkout screen | Normal | [PDF](youtrack/SUN1-10.pdf) |
+| SUN1-11 | "Insufficient funds" error when paying with PayPal if the order total equals the account balance | Critical | [PDF](youtrack/SUN1-11.pdf) |
+| SUN1-12 | "Insufficient funds" error when paying by bank card if the order total equals the card balance | Major | [PDF](youtrack/SUN1-12.pdf) |
+| SUN1-13 | Uncaught TypeError in app.js when submitting the order form with empty fields | Critical | [PDF](youtrack/SUN1-13.pdf) |
+| SUN1-14 | Network error 404 (AxiosError) when the product quantity in the Cart is set to 0 | Critical | [PDF](youtrack/SUN1-14.pdf) |
 
-## Jira (проект Scrum)
+## Jira (project Scrum)
 
-Пять дефектов в регистрации, правах доступа и фильтрации каталога. Подробное описание: [jira/jira-bugs.md](jira/jira-bugs.md).
+Five defects in registration, access rights and catalog filtering. Full descriptions in English: [jira/jira-bugs.md](jira/jira-bugs.md).
 
-| ID | Название |
+| ID | Title |
 |---|---|
-| SCRUM-1 | Регистрация принимает слишком короткий логин |
-| SCRUM-2 | Регистрация принимает слишком длинный логин |
-| SCRUM-3 | Регистрация принимает слишком короткий пароль |
-| SCRUM-4 | Неавторизованный пользователь получает доступ к «Истории заказов» |
-| SCRUM-5 | Фильтр по категории «Watches» не применяется |
+| SCRUM-1 | Registration accepts a login that is too short |
+| SCRUM-2 | Registration accepts a login that is too long |
+| SCRUM-3 | Registration accepts a password that is too short |
+| SCRUM-4 | Unauthorized user can open "Order history" |
+| SCRUM-5 | Category filter "Watches" is not applied |
 
-## Как оформлены отчёты
+## How the reports are written
 
-В каждом отчёте есть шаги воспроизведения, фактический и ожидаемый результат. Для интерфейсных ошибок приложены скриншоты, для ошибок скриптов и сетевых запросов — текст из консоли браузера.
+Every report has steps to reproduce, an actual result and an expected result. For interface defects, screenshots are attached. For script and network errors, the text from the browser console is included.
 
-> Работы учебные: тестируемое приложение — демонстрационный стенд.
+> These are training works. The application under test is a demo stand.

@@ -1,96 +1,99 @@
-# Баг-репорты в Jira
+# Bug reports in Jira
 
-- **Проект:** Scrum (Jira)
-- **Дата:** 30.09.2026
-- **Объект тестирования:** https://demoshopping.ru (учебный интернет-магазин)
-- **Область:** регистрация, права доступа, фильтрация каталога
+[Русская версия](jira-bugs.ru.md)
 
-| ID | Название |
+- **Project:** Scrum (Jira)
+- **Date:** 30.09.2026
+- **Application under test:** https://demoshopping.ru (training online shop)
+- **Area:** registration, access rights, catalog filtering
+- **Note:** the application interface is in Russian. Interface texts are given in Russian in quotes, with an English meaning in brackets.
+
+| ID | Title |
 |---|---|
-| [SCRUM-1](#scrum-1-регистрация-принимает-слишком-короткий-логин) | Регистрация принимает слишком короткий логин |
-| [SCRUM-2](#scrum-2-регистрация-принимает-слишком-длинный-логин) | Регистрация принимает слишком длинный логин |
-| [SCRUM-3](#scrum-3-регистрация-принимает-слишком-короткий-пароль) | Регистрация принимает слишком короткий пароль |
-| [SCRUM-4](#scrum-4-неавторизованный-пользователь-получает-доступ-к-истории-заказов) | Неавторизованный пользователь получает доступ к «Истории заказов» |
-| [SCRUM-5](#scrum-5-фильтр-по-категории-watches-не-применяется) | Фильтр по категории «Watches» не применяется |
+| [SCRUM-1](#scrum-1-registration-accepts-a-login-that-is-too-short) | Registration accepts a login that is too short |
+| [SCRUM-2](#scrum-2-registration-accepts-a-login-that-is-too-long) | Registration accepts a login that is too long |
+| [SCRUM-3](#scrum-3-registration-accepts-a-password-that-is-too-short) | Registration accepts a password that is too short |
+| [SCRUM-4](#scrum-4-unauthorized-user-can-open-order-history) | Unauthorized user can open "Order history" |
+| [SCRUM-5](#scrum-5-category-filter-watches-is-not-applied) | Category filter "Watches" is not applied |
 
 ---
 
-## SCRUM-1. Регистрация принимает слишком короткий логин
+## SCRUM-1. Registration accepts a login that is too short
 
-**Шаги воспроизведения**
-1. Открыть главную страницу https://demoshopping.ru.
-2. Нажать кнопку «Регистрация / Войти».
-3. В поле «Логин» ввести `us` (2 символа).
-4. В поле «Пароль» ввести валидный пароль `ValidPass123`.
-5. Нажать кнопку «Регистрация».
+**Steps to reproduce**
+1. Open the main page https://demoshopping.ru.
+2. Click the "Регистрация / Войти" button (Register / Log in).
+3. Enter `us` (2 characters) in the "Логин" field (Login).
+4. Enter a valid password `ValidPass123` in the "Пароль" field (Password).
+5. Click the "Регистрация" button (Register).
 
-**Ожидаемый результат**
-Форма не отправлена, пользователь не зарегистрирован. На экране отображается сообщение: «Логин должен содержать от 3 до 15 символов и может включать буквы, цифры и символы: _. Пароль должен содержать не менее 8 символов, включая минимум одну букву и одну цифру».
+**Expected result**
+The form is not submitted and the user is not registered. A message is shown: «Логин должен содержать от 3 до 15 символов и может включать буквы, цифры и символы: _. Пароль должен содержать не менее 8 символов, включая минимум одну букву и одну цифру» (The login must contain 3 to 15 characters and may include letters, digits and the symbol _. The password must contain at least 8 characters, including at least one letter and one digit).
 
-**Фактический результат**
-Ошибка валидации не отображается, пользователь успешно регистрируется с невалидным (слишком коротким) логином.
-
----
-
-## SCRUM-2. Регистрация принимает слишком длинный логин
-
-**Шаги воспроизведения**
-1. Открыть главную страницу https://demoshopping.ru.
-2. Нажать кнопку «Регистрация / Войти».
-3. В поле «Логин» ввести `userstoryusersto` (16 символов).
-4. В поле «Пароль» ввести валидный пароль `ValidPass123`.
-5. Нажать кнопку «Регистрация».
-
-**Ожидаемый результат**
-Форма не отправлена, пользователь не зарегистрирован. На экране отображается сообщение: «Логин должен содержать от 3 до 15 символов и может включать буквы, цифры и символы: _. Пароль должен содержать не менее 8 символов, включая минимум одну букву и одну цифру».
-
-**Фактический результат**
-Ошибка валидации не отображается, пользователь успешно регистрируется с невалидным (слишком длинным) логином.
+**Actual result**
+No validation error is shown. The user is registered successfully with an invalid (too short) login.
 
 ---
 
-## SCRUM-3. Регистрация принимает слишком короткий пароль
+## SCRUM-2. Registration accepts a login that is too long
 
-**Шаги воспроизведения**
-1. Открыть главную страницу https://demoshopping.ru.
-2. Нажать кнопку «Регистрация / Войти».
-3. В поле «Логин» ввести валидный логин `qa_tester`.
-4. В поле «Пароль» ввести невалидный пароль `ValidPa` (7 символов).
-5. Нажать кнопку «Регистрация».
+**Steps to reproduce**
+1. Open the main page https://demoshopping.ru.
+2. Click the "Регистрация / Войти" button.
+3. Enter `userstoryusersto` (16 characters) in the "Логин" field.
+4. Enter a valid password `ValidPass123` in the "Пароль" field.
+5. Click the "Регистрация" button.
 
-**Ожидаемый результат**
-Форма не отправлена, пользователь не зарегистрирован. На экране отображается сообщение: «Логин должен содержать от 3 до 15 символов и может включать буквы, цифры и символы: _. Пароль должен содержать не менее 8 символов, включая минимум одну букву и одну цифру».
+**Expected result**
+The form is not submitted and the user is not registered. The same validation message as in SCRUM-1 is shown.
 
-**Фактический результат**
-Ошибка валидации не отображается, пользователь успешно регистрируется с невалидным (слишком коротким) паролем.
-
----
-
-## SCRUM-4. Неавторизованный пользователь получает доступ к «Истории заказов»
-
-**Предусловие:** пользователь не авторизован.
-
-**Шаги воспроизведения**
-1. Открыть сайт https://demoshopping.ru.
-2. Нажать на «Историю заказов» в шапке сайта.
-
-**Ожидаемый результат**
-Отображается сообщение: «Пожалуйста, войдите в систему, чтобы получить доступ к этой функциональности».
-
-**Фактический результат**
-Сообщения об ошибке нет: система не проверяет статус авторизации пользователя при переходе в «Историю заказов». Неавторизованный пользователь может открыть эту страницу.
+**Actual result**
+No validation error is shown. The user is registered successfully with an invalid (too long) login.
 
 ---
 
-## SCRUM-5. Фильтр по категории «Watches» не применяется
+## SCRUM-3. Registration accepts a password that is too short
 
-**Шаги воспроизведения**
-1. Открыть главную страницу https://demoshopping.ru.
-2. В левой панели фильтров в выпадающем списке «Все категории» выбрать категорию «Watches».
-3. Нажать зелёную кнопку «Применить фильтры» под формой ввода категории.
+**Steps to reproduce**
+1. Open the main page https://demoshopping.ru.
+2. Click the "Регистрация / Войти" button.
+3. Enter a valid login `qa_tester` in the "Логин" field.
+4. Enter an invalid password `ValidPa` (7 characters) in the "Пароль" field.
+5. Click the "Регистрация" button.
 
-**Ожидаемый результат**
-Страница обновляется, отображаются товары выбранной категории.
+**Expected result**
+The form is not submitted and the user is not registered. The same validation message as in SCRUM-1 is shown.
 
-**Фактический результат**
-Страница обновилась, но список товаров не изменился: на странице отображаются товары из всех категорий.
+**Actual result**
+No validation error is shown. The user is registered successfully with an invalid (too short) password.
+
+---
+
+## SCRUM-4. Unauthorized user can open "Order history"
+
+**Precondition:** the user is not logged in.
+
+**Steps to reproduce**
+1. Open https://demoshopping.ru.
+2. Click "История заказов" (Order history) in the site header.
+
+**Expected result**
+A message is shown: «Пожалуйста, войдите в систему, чтобы получить доступ к этой функциональности» (Please log in to access this functionality).
+
+**Actual result**
+No message is shown. The system does not check the login status when the user opens "Order history", so an unauthorized user can open this page.
+
+---
+
+## SCRUM-5. Category filter "Watches" is not applied
+
+**Steps to reproduce**
+1. Open the main page https://demoshopping.ru.
+2. In the filter panel on the left, choose the category "Watches" in the drop-down list "Все категории" (All categories).
+3. Click the green button "Применить фильтры" (Apply filters) under the category field.
+
+**Expected result**
+The page is updated and shows products of the selected category.
+
+**Actual result**
+The page is updated, but the product list does not change. Products from all categories are still shown.
